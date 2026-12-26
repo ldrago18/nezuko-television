@@ -2033,3 +2033,7 @@ body.tv-power-off .td-btn.is-pwr {
     animation: none !important; transition: none !important;
   }
 }
+
+/* Compact external 90s TV shortcut in the TV deck controls */
+.td-btn.td-retro { padding: 0 8px; gap: 4px; color: #FFE5A5; border-color: rgba(242,198,118,.58); }
+.td-btn.td-retro span:first-child { font-size: 13px; }
