@@ -2033,27 +2033,3 @@ body.tv-power-off .td-btn.is-pwr {
     animation: none !important; transition: none !important;
   }
 }
-
-
-/* 90s Retro TV shortcut in the More panel */
-.retro-tv-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 0 0 16px;
-  padding: 16px 18px;
-  border: 1px solid rgba(240,196,108,.42);
-  border-radius: 22px;
-  color: #fff2d7;
-  text-decoration: none;
-  background: linear-gradient(110deg, rgba(240,196,108,.17), rgba(244,166,193,.13));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
-  transition: transform .18s ease, border-color .18s ease, background .18s ease;
-}
-.retro-tv-card:active { transform: scale(.985); }
-.retro-tv-card:hover { border-color: rgba(240,196,108,.72); background: linear-gradient(110deg, rgba(240,196,108,.23), rgba(244,166,193,.18)); }
-.retro-tv-icon { font-size: 28px; line-height: 1; }
-.retro-tv-copy { display: flex; flex: 1; flex-direction: column; gap: 4px; }
-.retro-tv-copy b { font-size: 15px; }
-.retro-tv-copy small { color: var(--text-2); font-size: 12px; }
-.retro-tv-arrow { font-size: 20px; color: #f0c46c; }
