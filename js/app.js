@@ -1646,9 +1646,18 @@
       const dark = !document.body.classList.contains("tv-cinema-dark");
       document.body.classList.toggle("tv-cinema-dark", dark);
       lampSwitch.setAttribute("aria-pressed", String(dark));
-      lampSwitch.setAttribute("aria-label", dark ? "Turn the room lights back on" : "Turn the room lights off for cinema mode");
-      lampSwitch.querySelector(".tv-lamp-caption").textContent = dark ? "LIGHTS OFF" : "ROOM LIGHT";
-      toast(dark ? "Room lights off · Enjoy the show" : "Room lights on");
+      lampSwitch.setAttribute("aria-label", dark ? "Turn room lights on" : "Turn room lights off");
+      lampSwitch.querySelector(".tv-lamp-caption").textContent = dark ? "LIGHTS OFF" : "LIGHTS";
+      toast(dark ? "Room lights off · TV stays bright" : "Room lights on");
+    };
+    const candlesSwitch = $("tvCandlesSwitch");
+    if (candlesSwitch) candlesSwitch.onclick = () => {
+      const lit = !document.body.classList.contains("tv-candles-on");
+      document.body.classList.toggle("tv-candles-on", lit);
+      candlesSwitch.setAttribute("aria-pressed", String(lit));
+      candlesSwitch.setAttribute("aria-label", lit ? "Extinguish the candles" : "Light the candles");
+      candlesSwitch.querySelector("small").textContent = lit ? "CANDLES ON" : "CANDLES";
+      toast(lit ? "Candles lit" : "Candles extinguished");
     };
     $("tvKeyMenu").onclick = openTvGuide;
     $("tvGuideClose").onclick = () => $("tvGuideDialog").close();
