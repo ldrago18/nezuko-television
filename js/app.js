@@ -746,14 +746,14 @@
 
           body.append(topRow, metaEl, progEl);
 
-          if (ch.externalLink && ch.externalLink.url) {
-            const a = document.createElement("a");
-            a.className = "tv-guide-ext";
-            a.href = ch.externalLink.url;
-            a.target = "_blank"; a.rel = "noopener noreferrer";
-            a.textContent = ch.externalLink.label;
-            body.appendChild(a);
-          }
+          const watchLink = document.createElement("a");
+          watchLink.className = "tv-guide-ext tv-guide-watch";
+          watchLink.href = ch.externalLink && ch.externalLink.url
+            ? ch.externalLink.url
+            : `https://www.justwatch.com/in/search?q=${encodeURIComponent(ch.name)}`;
+          watchLink.target = "_blank"; watchLink.rel = "noopener noreferrer";
+          watchLink.textContent = "Check streaming & subscription options ↗";
+          body.appendChild(watchLink);
 
           const acts = document.createElement("div");
           acts.className = "tv-guide-actions";
