@@ -2209,3 +2209,8 @@ body.tv-room-candles-on #tvRoomStage::after{opacity:1}
  .tv-retro-round{width:52px!important;height:52px!important;min-width:52px!important}
  .tv-retro-round .retro-90s-label{font-size:12px!important}
 }
+
+
+/* One control surface only: use the bottom dock, not duplicate cabinet controls. */
+body.mode-tv .wood-panel{display:none!important}
+body.mode-tv .tv-ambience-tools{display:none!important}
