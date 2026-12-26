@@ -87,11 +87,6 @@
     <div class="wood-tv-unit">
       <div class="wood-tv-cabinet">
         <!-- Tiny Dancing Kitten Trio perched right on TOP of the wooden CRT TV! -->
-        <button id="tvTrio" class="dancing-trio tv-trio" type="button" title="Dancing kittens — tap for slow-motion stars!" aria-label="Dancing kittens on TV">
-          <span class="trio-shadow" aria-hidden="true"></span>
-          <span class="trio-ripple" aria-hidden="true"></span>
-          <span id="tvTrioMedia" class="trio-media"><img src="assets/trio-idle.webp" alt=""></span>
-        </button>
         <div class="lace-cloth" aria-hidden="true"></div>
         <div class="lace-drape left" aria-hidden="true"></div>
         <div class="lace-drape right" aria-hidden="true"></div>
@@ -103,7 +98,7 @@
 
               <!-- Dedicated नेझुको TELEVISION CRT Standby / Welcome Splash -->
               <div id="tvStandbySplash" class="tv-standby-splash">
-                <img class="tv-splash-img" src="assets/tv-splash.webp" alt="Nezuko, Chimani the sparrow, and the black wolf beneath the full moon">
+                <div class="tv-splash-img tv-splash-art" role="img" aria-label="Warm vintage television ident"></div>
                 <div class="tv-splash-plaque">
                   <div class="tv-splash-arch">
                     <span class="tv-splash-deva">नेझुको</span>
@@ -191,15 +186,16 @@
             <span class="plaque-paw">✦</span>
           </span>
           <span class="tv-apron-spacer"></span>
+          <a class="tv-retro-round" href="https://90s.myretrotvs.com/" target="_blank" rel="noopener noreferrer" aria-label="Open 90s Retro Cartoons in a new tab" title="90s Retro Cartoons"><span aria-hidden="true">▶</span><small>90s</small></a>
         </div>
       </div>
       <div class="wood-stool-top" aria-hidden="true"></div>
-    </div>
-    <a class="tv-explore-card" href="https://90s.myretrotvs.com/" target="_blank" rel="noopener noreferrer" aria-label="Explore 90s Retro TV, opens in a new tab">
-      <span class="tv-explore-icon" aria-hidden="true">📺</span>
-      <span class="tv-explore-copy"><strong>Explore 90s Retro TV</strong><small>Classic television channels, memories and broadcasts · Opens separately</small></span>
-      <span class="tv-explore-arrow" aria-hidden="true">↗</span>
-    </a>
+      <div class="tv-ambience" aria-label="TV room ambience controls">
+        <span class="tv-ambience-label">ROOM AMBIENCE</span>
+        <button id="tvRoomDimBtn" type="button" aria-pressed="false">☾ Dim lights</button>
+        <button id="tvCandlesBtn" type="button" aria-pressed="false">🕯 Candles</button>
+        <button id="tvCurtainsBtn" type="button" aria-pressed="false">↔ Curtains</button>
+      </div>
   </section>
 
   <!-- Plane 3: Symmetrical Glowing Yellow-Lit Radio Playbar -->
