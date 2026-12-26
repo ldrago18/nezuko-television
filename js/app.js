@@ -1641,24 +1641,6 @@
     $("tvKeyVid").onclick = () => { tvVideoOn = !tvVideoOn; syncTvIframe(); syncTvControls(); syncMascotUi(); renderMorePane(); showTvOsd(tvVideoOn ? "VIDEO IN" : "SPLASH"); };
     $("tvKeyCrt").onclick = () => { scanlinesOn = !scanlinesOn; NMR.storage.setBool("scanlines", scanlinesOn); document.body.classList.toggle("no-scanlines", !scanlinesOn); syncTvControls(); renderMorePane(); showTvOsd(scanlinesOn ? "CRT LINES ON" : "CRT LINES OFF"); };
     $("tvKeyDim").onclick = () => { tvDimmed = !tvDimmed; document.body.classList.toggle("tv-dimmed", tvDimmed); syncTvControls(); showTvOsd(tvDimmed ? "CONTRAST LOW" : "CONTRAST NORM"); };
-    const roomLamp = $("tvRoomLamp");
-    if (roomLamp) roomLamp.onclick = () => {
-      const dark = !document.body.classList.contains("tv-room-lights-off");
-      document.body.classList.toggle("tv-room-lights-off", dark);
-      roomLamp.setAttribute("aria-pressed", String(dark));
-      roomLamp.setAttribute("aria-label", dark ? "Turn room lights on" : "Turn room lights off");
-      roomLamp.querySelector("small").textContent = dark ? "LIGHTS OFF" : "LAMP";
-      toast(dark ? "Room lights off · TV stays bright" : "Room lights on");
-    };
-    const roomCandles = $("tvRoomCandles");
-    if (roomCandles) roomCandles.onclick = () => {
-      const lit = !document.body.classList.contains("tv-room-candles-on");
-      document.body.classList.toggle("tv-room-candles-on", lit);
-      roomCandles.setAttribute("aria-pressed", String(lit));
-      roomCandles.setAttribute("aria-label", lit ? "Extinguish the candles" : "Light the candles");
-      roomCandles.querySelector("small").textContent = lit ? "CANDLES ON" : "CANDLES";
-      toast(lit ? "Candles lit" : "Candles off");
-    };
     $("tvKeyMenu").onclick = openTvGuide;
     $("tvGuideClose").onclick = () => $("tvGuideDialog").close();
 
