@@ -2229,3 +2229,25 @@ body.tv-cinema-dark .tv-lamp-caption{color:#bca27b}
  .tv-lamp-switch{left:8px;bottom:clamp(235px,34vh,390px);width:52px;height:60px}
  .tv-lamp-glyph{width:33px;height:33px}
 }
+
+
+/* Stability and cinema ambience corrections */
+.top-rail{z-index:40}
+.tv-stage{position:fixed;z-index:5}
+.tv-splash-plaque,.tv-standby-cta{display:none!important}
+.tv-splash-img{display:block;width:100%;height:100%;object-fit:cover}
+.tv-room-tools{position:fixed;z-index:45;left:max(10px,env(safe-area-inset-left));bottom:clamp(235px,34vh,390px);display:flex;flex-direction:column;align-items:center;gap:12px}
+.tv-lamp-switch,.tv-candles-switch{position:relative;inset:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:54px;height:60px;padding:0;border:0;background:transparent;color:#ffedc8;text-shadow:0 2px 6px #000;filter:drop-shadow(0 3px 6px rgba(0,0,0,.9))}
+.tv-lamp-glyph{display:grid;place-items:center;width:37px;height:37px;border-radius:50%;border:1px solid rgba(255,220,154,.75);background:radial-gradient(circle,#ffdf8d 0%,#b87831 46%,#321c0d 72%);box-shadow:0 0 18px 6px rgba(255,185,79,.35),inset 0 1px 3px rgba(255,255,220,.6);font-size:20px}
+.tv-lamp-caption,.tv-candles-switch small{font:700 7px/1 var(--font-crt);letter-spacing:.12em;color:#ffedc8}
+.tv-candles-switch span{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;border:1px solid rgba(255,220,154,.45);background:rgba(37,22,12,.9);font-size:19px}
+.tv-candles-switch[aria-pressed=true] span{background:radial-gradient(circle,#ffcf76 0%,#9e5c25 55%,#321c0d 100%);box-shadow:0 0 18px 7px rgba(255,161,62,.42)}
+/* Dim the room artwork and practical lights only; leave the television/player untouched. */
+body.tv-cinema-dark #tvRoomStage .tv-room-bg,
+body.tv-cinema-dark #tvRoomStage .tv-wall-bounce,
+body.tv-cinema-dark #tvRoomStage .tv-room-vignette{filter:brightness(.13) saturate(.55)}
+body.tv-cinema-dark #tvRoomStage .tv-lantern-glow{opacity:.03}
+body.tv-cinema-dark .tv-lamp-glyph{background:radial-gradient(circle,#49351e,#17110d 72%);box-shadow:0 0 4px rgba(255,190,92,.1);color:#b28b54}
+#tvRoomStage::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s;background:radial-gradient(ellipse 18% 25% at 8% 66%,rgba(255,170,78,.27),transparent 75%),radial-gradient(ellipse 16% 23% at 91% 70%,rgba(255,157,68,.22),transparent 75%)}
+body.tv-candles-on #tvRoomStage::after{opacity:1}
+@media(max-width:719px){.tv-room-tools{left:6px;bottom:clamp(235px,34vh,390px);gap:8px}.tv-lamp-switch,.tv-candles-switch{width:48px;height:54px}.tv-lamp-glyph{width:33px;height:33px}}
