@@ -2170,3 +2170,30 @@ body.tv-power-off .td-btn.is-pwr {
   .tv-stage { padding-top: calc(52px + var(--safe-t)); }
   .tv-screen { max-height: min(36dvh, calc(100dvh - var(--dock-h) - 230px)); }
 }
+
+
+/* Focused TV-section refinement — keep player logic untouched */
+.tv-trio-hidden{display:none!important}
+.tv-splash-plaque{display:none!important}
+.tv-standby-cta{display:none!important}
+.tv-cabinet-apron{grid-template-columns:38px minmax(0,1fr) 62px!important}
+.tv-retro-round{justify-self:end;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:54px;height:54px;border-radius:50%;border:2px solid #edca86;background:radial-gradient(circle at 34% 26%,#d2a55e 0%,#805326 42%,#2d1a0e 100%);box-shadow:0 0 0 3px #241508,0 0 16px rgba(255,190,92,.3),inset 0 2px 5px rgba(255,240,203,.48);color:#fff0c7;text-decoration:none;text-align:center}
+.tv-retro-round span{font-size:13px;line-height:1}.tv-retro-round small{font:800 6px/1.05 var(--font-crt);letter-spacing:.08em}
+.tv-explore-card{display:none!important}
+.tv-ambience-tools{position:fixed;z-index:30;left:max(8px,env(safe-area-inset-left));bottom:clamp(245px,31vh,390px);display:flex;flex-direction:column;gap:9px;pointer-events:none}
+.tv-ambience-tools button{pointer-events:auto;width:49px;height:53px;padding:3px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid rgba(232,190,120,.58);border-radius:13px;background:linear-gradient(145deg,rgba(79,48,25,.94),rgba(25,16,11,.96));color:#ffe4ad;box-shadow:0 3px 12px rgba(0,0,0,.6),inset 0 1px rgba(255,238,196,.15)}
+.tv-ambience-tools button span{font-size:19px;line-height:1}.tv-ambience-tools button small{font:700 6px/1 var(--font-crt);letter-spacing:.1em}
+.tv-ambience-tools button[aria-pressed=true]{border-color:#ffdc91;box-shadow:0 0 13px rgba(255,181,75,.4),inset 0 0 12px rgba(255,181,75,.18)}
+body.tv-room-lights-off .tv-room-bg{filter:brightness(.13) saturate(.55)!important}
+body.tv-room-lights-off .tv-lantern-glow,body.tv-room-lights-off .tv-wall-bounce{opacity:.04!important}
+#tvRoomStage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(ellipse 18% 24% at 10% 72%,rgba(255,177,85,.28),transparent 75%),radial-gradient(ellipse 15% 20% at 91% 72%,rgba(255,161,67,.22),transparent 75%)}
+body.tv-room-candles-on #tvRoomStage::after{opacity:1}
+@media(max-width:719px){
+ .wood-tv-cabinet{grid-template-columns:minmax(0,1fr)!important;gap:9px!important;padding:11px 10px 10px!important}
+ .wood-panel{display:block!important;width:100%;min-width:0}
+ .tv-screen{max-height:min(30dvh,calc(100dvh - var(--dock-h) - 290px))!important}
+ .tv-cabinet-apron{grid-template-columns:26px minmax(0,1fr) 54px!important;padding:3px 4px!important}
+ .tv-retro-round{width:48px;height:48px}
+ .tv-ambience-tools{left:6px;bottom:clamp(235px,30vh,360px)}
+ .tv-ambience-tools button{width:43px;height:48px}
+}
