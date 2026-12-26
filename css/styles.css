@@ -2197,3 +2197,15 @@ body.tv-room-candles-on #tvRoomStage::after{opacity:1}
  .tv-ambience-tools{left:6px;bottom:clamp(235px,30vh,360px)}
  .tv-ambience-tools button{width:43px;height:48px}
 }
+
+
+/* Final requested TV cleanup */
+#tvTrio,.tv-trio,.dancing-trio{display:none!important;visibility:hidden!important;pointer-events:none!important}
+.tv-retro-round{width:58px!important;height:58px!important;min-width:58px!important;border-radius:50%!important;display:grid!important;place-items:center!important;text-decoration:none!important}
+.tv-retro-round .retro-90s-label{font:900 13px/1 var(--font-crt)!important;letter-spacing:.08em!important;color:#fff0c7!important}
+.tv-retro-round span:not(.retro-90s-label),.tv-retro-round small{display:none!important}
+@media(max-width:719px){
+ body.mode-tv .tv-stage{transform:translateY(22px)!important}
+ .tv-retro-round{width:52px!important;height:52px!important;min-width:52px!important}
+ .tv-retro-round .retro-90s-label{font-size:12px!important}
+}
