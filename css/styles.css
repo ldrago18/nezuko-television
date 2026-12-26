@@ -2211,6 +2211,5 @@ body.tv-room-candles-on #tvRoomStage::after{opacity:1}
 }
 
 
-/* One control surface only: use the bottom dock, not duplicate cabinet controls. */
+/* TV-only: avoid a second set of controls; the bottom dock is the control surface. */
 body.mode-tv .wood-panel{display:none!important}
-body.mode-tv .tv-ambience-tools{display:none!important}
