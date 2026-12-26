@@ -207,7 +207,7 @@
             stationId: sp.get("ch") || "",
             trackId: sp.get("v") || "",
             positionSec: Math.max(0, Number(sp.get("t")) || 0),
-            mode: sp.get("m") === "tv" ? "tv" : ""
+            mode: ""
           };
         }
       }
@@ -1393,7 +1393,7 @@
     applyMastheadGlow(mastheadGlow);
     applyWallpaper(wallpaper);
     restoreSavedCustomCat();
-    try { const pre = new Image(); pre.src = "assets/trio-dance.webp"; } catch {}
+
 
     // ---- Restore EXACT station, song, timestamp & mode BEFORE YouTube loads! ----
     const restored = parseInitialRestore();
@@ -1406,7 +1406,7 @@
       restoredOffsetSec = restored.positionSec;
       restoredWasPlaying = restored.wasPlaying;
       updateNowPlaying(restored.track);
-      if (restored.mode === "tv") setMode("tv", true);
+      // Always open on the Radio home page; restore the song/station, not the TV view.
       isRestoring = false;
     }
 
