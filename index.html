@@ -692,59 +692,22 @@
       <div>
         <small>नेझुको TELEVISION · INDIA-FIRST PROGRAMME GUIDE</small>
         <h2 id="tvGuideTitle">Tonight’s Broadcast</h2>
-        <p id="tvGuideSub">Select any channel, star favourites, or link official YouTube playlists.</p>
+        <p id="tvGuideSub">Choose a channel, save favourites, and tune in.</p>
       </div>
       <button id="tvGuideClose" class="tv-guide-close" type="button" aria-label="Close TV guide">×</button>
     </div>
 
     <div class="tv-guide-toolbar">
       <div id="tvGuideCats" class="pill-scroll tv-guide-cats" role="tablist" aria-label="TV guide categories"></div>
-      <div class="tv-guide-quick">
-        <button id="tvGuideSurpriseBtn" class="mini-btn amber" type="button">Surprise Me</button>
-        <button id="tvGuideLinkPlBtn" class="mini-btn accent" type="button">+ Link Playlist</button>
-      </div>
     </div>
 
     <div class="tv-guide-scroll">
       <div id="tvGuideList" class="tv-guide-list"></div>
 
-      <details id="tvGuideSlotsBox" class="tv-slots-box">
-        <summary>
-          <span>More Official Channel Slots (Not Yet Linked)</span>
-          <span id="tvSlotsCount" class="slots-badge">12</span>
-        </summary>
-        <p class="tv-slots-intro">No video IDs are invented or guessed. Link verified official India-playable YouTube playlists anytime to turn any slot into a live channel.</p>
-        <div id="tvGuideSlots" class="tv-slots-grid"></div>
-      </details>
     </div>
 
-    <p class="tv-guide-note">
-      Every video &amp; playlist is embedded from its original publisher using YouTube’s supported player. Regional availability in India &amp; embedding rules remain controlled by publishers. Complete <b>Friends</b> episodes aren’t freely embeddable on YouTube — check <a href="https://www.justwatch.com/in/tv-show/friends" target="_blank" rel="noopener noreferrer">licensed Friends streaming options in India ↗</a>.
-    </p>
   </dialog>
 
-  <dialog id="tvLinkPlDialog">
-    <form id="tvLinkPlForm" class="modal-card tv-modal-card">
-      <h2>Link Official TV Playlist</h2>
-      <p>Paste a public or unlisted official YouTube playlist URL (or playlist ID) to add it as a real TV channel inside नेझुको TELEVISION.</p>
-      <div class="field"><label for="tvLinkUrl">YouTube Playlist URL or ID</label><input id="tvLinkUrl" required placeholder="https://www.youtube.com/playlist?list=PL..."></div>
-      <div class="field"><label for="tvLinkName">Channel Name</label><input id="tvLinkName" required maxlength="46" placeholder="e.g. Retro Doordarshan Ads"></div>
-      <div class="field">
-        <label for="tvLinkCat">Category</label>
-        <select id="tvLinkCat">
-          <option value="cartoons">Cartoons</option>
-          <option value="anime">Anime</option>
-          <option value="sitcoms">Sitcoms &amp; Comedy</option>
-          <option value="music">Music TV</option>
-          <option value="retro" selected>Retro TV &amp; Ads</option>
-        </select>
-      </div>
-      <div class="modal-btns">
-        <button id="tvLinkCancelBtn" class="btn-ghost" type="button">Cancel</button>
-        <button class="btn-solid" type="submit">Add Channel</button>
-      </div>
-    </form>
-  </dialog>
 
   <script src="config/tracks.config.js"></script>
   <script src="config/tv-channels.config.js"></script>
