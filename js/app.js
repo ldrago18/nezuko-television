@@ -746,15 +746,6 @@
 
           body.append(topRow, metaEl, progEl);
 
-          const watchLink = document.createElement("a");
-          watchLink.className = "tv-guide-ext tv-guide-watch";
-          watchLink.href = ch.externalLink && ch.externalLink.url
-            ? ch.externalLink.url
-            : `https://www.justwatch.com/in/search?q=${encodeURIComponent(ch.name)}`;
-          watchLink.target = "_blank"; watchLink.rel = "noopener noreferrer";
-          watchLink.textContent = "Check streaming & subscription options ↗";
-          body.appendChild(watchLink);
-
           const acts = document.createElement("div");
           acts.className = "tv-guide-actions";
 
@@ -818,7 +809,19 @@
 
 
   function setMode(nextMode, skipStatic) {
-    if (nextMode === mode && !fullViz) return;
+    if (nextMode === "radio") {
+      const guide = $("tvGuideDialog");
+      if (guide && guide.open) guide.close();
+      const linkDialog = $("tvLinkPlDialog");
+      if (linkDialog && linkDialog.open) linkDialog.close();
+    }
+    if (nextMode === mode && !fullViz) {
+      document.body.classList.toggle("mode-tv", mode === "tv");
+      $("segSwitch").dataset.mode = mode;
+      $("segRadio").setAttribute("aria-pressed", String(mode === "radio"));
+      $("segTv").setAttribute("aria-pressed", String(mode === "tv"));
+      return;
+    }
     if (fullViz) setFullViz(false);
     mode = nextMode;
     document.body.classList.toggle("mode-tv", mode === "tv");
@@ -1382,6 +1385,18 @@
   }
 
   function init() {
+    mode = "radio";
+    document.body.classList.remove("mode-tv", "tv-power-off");
+    $("segSwitch").dataset.mode = "radio";
+    $("segRadio").setAttribute("aria-pressed", "true");
+    $("segTv").setAttribute("aria-pressed", "false");
+    try {
+      const params = new URLSearchParams(location.hash.slice(1));
+      if (params.has("m") && params.get("m") !== "radio") {
+        params.set("m", "radio");
+        history.replaceState(null, "", location.pathname + location.search + "#" + params.toString());
+      }
+    } catch {}
     document.body.classList.toggle("no-scanlines", !scanlinesOn);
     document.body.classList.toggle("no-lace", !laceOn);
     document.body.classList.toggle("zoom-on", zoomOn);
@@ -1706,23 +1721,6 @@
     $("tvGuideSurpriseBtn").onclick = () => {
       $("tvGuideDialog").close();
       $("tvDeckSurfBtn").click();
-    };
-    $("tvGuideLinkPlBtn").onclick = () => {
-      $("tvLinkName").value = "";
-      $("tvLinkUrl").value = "";
-      $("tvLinkCat").value = "retro";
-      $("tvLinkPlDialog").showModal();
-    };
-    $("tvLinkCancelBtn").onclick = () => $("tvLinkPlDialog").close();
-    $("tvLinkPlForm").onsubmit = (e) => {
-      e.preventDefault();
-      if (!NMR.tv) return;
-      const res = NMR.tv.addCustomPlaylist($("tvLinkUrl").value.trim(), $("tvLinkName").value.trim(), $("tvLinkCat").value);
-      if (!res.ok) { toast(res.error); return; }
-      $("tvLinkPlDialog").close();
-      tvGuideCat = "all";
-      renderTvGuide();
-      toast(`Added “${res.name}” to TV Guide!`);
     };
 
 
