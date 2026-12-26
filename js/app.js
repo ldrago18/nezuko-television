@@ -1808,7 +1808,7 @@
       if (isIOS) {
         ul.innerHTML = '<li><b>1.</b> Tap the <b>Share</b> button at the bottom of Safari.</li><li><b>2.</b> Scroll down and tap <b>Add to Home Screen</b>, then tap <b>Add</b>.</li>';
       } else {
-        ul.innerHTML = '<li><b>1.</b> Tap your browser menu (<b>⋮</b>) in the top-right corner of Chrome or Brave.</li><li><b>2.</b> Tap <b>Install app</b> or <b>Add to Home screen</b>, then confirm <b>Install</b>.</li><li><b>Tip:</b> Once deployed on HTTPS (Netlify), the native Install popup triggers directly here too.</li>';
+        ul.innerHTML = '<li><b>1.</b> Tap your browser menu (<b>⋮</b>) in the top-right corner of Chrome or Brave.</li><li><b>2.</b> Tap <b>Install app</b> or <b>Add to Home screen</b>, then confirm <b>Install</b>.</li><li><b>Tip:</b> This website is hosted securely on GitHub Pages. If “Install app” is not offered, use “Add to Home screen”.</li>';
       }
       $("installDialog").showModal();
     };
