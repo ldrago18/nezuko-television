@@ -1,6 +1,6 @@
-/* चिमणी · Midnight Radio & नेझुको TELEVISION — Service Worker (v26)
+/* चिमणी · Midnight Radio & नेझुको TELEVISION — Service Worker (v27)
    Enables native "Install app" prompt on Chrome/Brave/Edge & clean offline shell. */
-const CACHE = "chimani-tv-v26";
+const CACHE = "chimani-tv-v27";
 const SHELL = [
   "./",
   "./index.html",
