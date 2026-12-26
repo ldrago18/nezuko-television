@@ -1641,6 +1641,10 @@
     $("tvKeyVid").onclick = () => { tvVideoOn = !tvVideoOn; syncTvIframe(); syncTvControls(); syncMascotUi(); renderMorePane(); showTvOsd(tvVideoOn ? "VIDEO IN" : "SPLASH"); };
     $("tvKeyCrt").onclick = () => { scanlinesOn = !scanlinesOn; NMR.storage.setBool("scanlines", scanlinesOn); document.body.classList.toggle("no-scanlines", !scanlinesOn); syncTvControls(); renderMorePane(); showTvOsd(scanlinesOn ? "CRT LINES ON" : "CRT LINES OFF"); };
     $("tvKeyDim").onclick = () => { tvDimmed = !tvDimmed; document.body.classList.toggle("tv-dimmed", tvDimmed); syncTvControls(); showTvOsd(tvDimmed ? "CONTRAST LOW" : "CONTRAST NORM"); };
+    [["tvRoomDimBtn","tv-room-dim","Room lights dimmed","Room lights restored"],["tvCandlesBtn","tv-candles-on","Candles glowing","Candles off"],["tvCurtainsBtn","tv-curtains-open","Curtains opened","Curtains drawn"]].forEach(([id,cls,onMsg,offMsg]) => {
+      const btn = $(id); if (!btn) return;
+      btn.onclick = () => { const on = !document.body.classList.contains(cls); document.body.classList.toggle(cls,on); btn.setAttribute("aria-pressed",String(on)); toast(on ? onMsg : offMsg); };
+    });
     $("tvKeyMenu").onclick = openTvGuide;
     $("tvGuideClose").onclick = () => $("tvGuideDialog").close();
 
