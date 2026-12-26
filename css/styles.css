@@ -2170,3 +2170,32 @@ body.tv-power-off .td-btn.is-pwr {
   .tv-stage { padding-top: calc(52px + var(--safe-t)); }
   .tv-screen { max-height: min(36dvh, calc(100dvh - var(--dock-h) - 230px)); }
 }
+
+
+/* TV room: responsive cabinet layout and ambient controls */
+.tv-stage{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;padding:calc(76px + var(--safe-t)) 12px calc(var(--dock-h) + 24px + var(--safe-b));gap:10px}
+.tv-stage::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 36%,rgba(103,65,36,.24),transparent 55%),linear-gradient(180deg,rgba(12,9,8,.90),rgba(24,15,10,.80) 45%,rgba(8,7,8,.92));backdrop-filter:blur(2px)}
+.wood-tv-unit{width:min(760px,100%);flex:none}
+.wood-tv-cabinet{grid-template-columns:minmax(0,1fr);gap:10px;padding:clamp(8px,2vw,14px);border-radius:17px}
+.crt-silver-frame{min-width:0}
+.tv-screen{width:100%;aspect-ratio:16/9;max-height:min(38dvh,330px);border-radius:19px/16px}
+.wood-panel{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:8px;padding:9px}
+.wood-panel-top{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.wood-dial-block{min-width:0}
+.tv-keys-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tv-cabinet-apron{display:flex;align-items:center;gap:10px}
+.tv-brass-plaque{margin-inline:auto}
+.tv-retro-round{width:48px;height:48px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;border:2px solid #e8c47d;color:#ffe6b0;text-decoration:none;background:radial-gradient(circle at 32% 25%,#9c7140,#3a2413 72%);box-shadow:0 0 0 3px rgba(20,12,6,.8),0 0 17px rgba(230,178,91,.24),inset 0 1px 3px rgba(255,240,202,.35);font-weight:800;line-height:1}
+.tv-retro-round span{font-size:15px}.tv-retro-round small{font-size:9px;letter-spacing:.12em}.tv-retro-round:active{transform:scale(.94)}
+.tv-ambience{width:min(760px,100%);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:10px 12px;border:1px solid rgba(225,190,135,.24);border-radius:14px;background:rgba(22,15,11,.88);box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.tv-ambience-label{width:100%;text-align:center;color:rgba(242,216,177,.58);font:700 9px/1 var(--font-ui);letter-spacing:.2em}
+.tv-ambience button{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(222,190,140,.28);background:rgba(255,255,255,.045);color:#f2dfc1;font:600 11px/1 var(--font-ui)}
+.tv-ambience button[aria-pressed=true]{color:#ffe1a0;border-color:#c89b55;background:rgba(206,151,70,.2);box-shadow:0 0 14px rgba(230,175,83,.16)}
+.tv-splash-img.tv-splash-art{background:radial-gradient(ellipse at 50% 43%,rgba(224,171,94,.22),transparent 38%),repeating-linear-gradient(0deg,rgba(255,230,180,.025) 0 1px,transparent 1px 4px),linear-gradient(145deg,#21150e,#49301b 48%,#120d0a)}
+.tv-splash-plaque{background:transparent}.tv-splash-arch{top:36%;height:22%}.tv-splash-main{top:59%;height:34%}.tv-splash-en{letter-spacing:.16em}.tv-splash-cats{font-size:clamp(7px,1.4vw,10px)}
+.tv-explore-card{display:none!important}
+body.tv-room-dim .tv-stage::before{background:radial-gradient(ellipse at 50% 44%,rgba(211,143,66,.13),transparent 35%),rgba(3,3,5,.88)}
+body.tv-candles-on .tv-ambience::after{content:"";width:9px;height:9px;border-radius:50%;background:#ffc66d;box-shadow:0 0 12px 5px rgba(255,173,70,.34),0 0 34px 12px rgba(255,151,55,.14)}
+.tv-stage::after{content:"";position:fixed;inset:0;z-index:6;pointer-events:none;background:linear-gradient(90deg,rgba(15,8,6,.78),transparent 13%,transparent 87%,rgba(15,8,6,.78));transition:opacity .6s ease}
+body.tv-curtains-open .tv-stage::after{opacity:.12}
+@media(max-width:719px){.tv-stage{padding:calc(68px + var(--safe-t)) 9px calc(var(--dock-h) + 20px + var(--safe-b));gap:8px}.wood-tv-unit{width:100%}.wood-tv-cabinet{grid-template-columns:minmax(0,1fr)}.tv-screen{max-height:min(32dvh,270px)}.wood-panel{grid-template-columns:1fr}.wood-panel-top{grid-template-columns:1fr 1fr}.tv-keys-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tv-ambience{gap:6px;padding:8px}.tv-ambience button{padding:8px 10px;font-size:10px}.tv-retro-round{width:42px;height:42px}}
