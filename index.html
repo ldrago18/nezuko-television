@@ -30,6 +30,10 @@
     <div class="tv-room-vignette"></div>
   </div>
   <div class="film-grain" aria-hidden="true"></div>
+  <div class="tv-ambience-tools" aria-label="TV room lighting">
+    <button id="tvRoomLamp" type="button" aria-pressed="false" aria-label="Turn room lights off" title="Room lamp"><span aria-hidden="true">✦</span><small>LAMP</small></button>
+    <button id="tvRoomCandles" type="button" aria-pressed="false" aria-label="Light the candles" title="Candles"><span aria-hidden="true">🕯</span><small>CANDLES</small></button>
+  </div>
   <div class="edge-scrim" aria-hidden="true"></div>
   <div id="lightningFlash" class="lightning-flash" aria-hidden="true"></div>
   <canvas id="fxCanvas" aria-hidden="true"></canvas>
@@ -87,7 +91,7 @@
     <div class="wood-tv-unit">
       <div class="wood-tv-cabinet">
         <!-- Tiny Dancing Kitten Trio perched right on TOP of the wooden CRT TV! -->
-        <button id="tvTrio" class="dancing-trio tv-trio" type="button" title="Dancing kittens — tap for slow-motion stars!" aria-label="Dancing kittens on TV">
+        <button id="tvTrio" class="dancing-trio tv-trio tv-trio-hidden" type="button" title="Dancing kittens — tap for slow-motion stars!" aria-label="Dancing kittens on TV">
           <span class="trio-shadow" aria-hidden="true"></span>
           <span class="trio-ripple" aria-hidden="true"></span>
           <span id="tvTrioMedia" class="trio-media"><img src="assets/trio-idle.webp" alt=""></span>
@@ -104,17 +108,7 @@
               <!-- Dedicated नेझुको TELEVISION CRT Standby / Welcome Splash -->
               <div id="tvStandbySplash" class="tv-standby-splash">
                 <img class="tv-splash-img" src="assets/tv-splash.webp" alt="Nezuko, Chimani the sparrow, and the black wolf beneath the full moon">
-                <div class="tv-splash-plaque">
-                  <div class="tv-splash-arch">
-                    <span class="tv-splash-deva">नेझुको</span>
-                  </div>
-                  <div class="tv-splash-main">
-                    <span class="tv-splash-en">TELEVISION</span>
-                    <span class="tv-splash-cats"><i>★</i> CARTOONS · ANIME · SITCOMS · MUSIC <i>★</i></span>
-                    <span class="tv-splash-tag">— Your Little Window to Another World —</span>
-                  </div>
-                </div>
-                <div id="tvStandbyCta" class="tv-standby-cta">
+                <div id="tvStandbyCta" class="tv-standby-cta" hidden>
                   <button id="tvSplashWatchBtn" class="tv-splash-btn is-primary" type="button">Watch TV</button>
                   <button id="tvSplashGuideBtn" class="tv-splash-btn" type="button">TV Guide</button>
                 </div>
@@ -190,16 +184,11 @@
             <span class="plaque-text">नेझुको <em>Television</em></span>
             <span class="plaque-paw">✦</span>
           </span>
-          <span class="tv-apron-spacer"></span>
+          <a class="tv-retro-round" href="https://90s.myretrotvs.com/" target="_blank" rel="noopener noreferrer" aria-label="Open 90s Retro Cartoons"><span aria-hidden="true">▶</span><small>90s<br>CARTOONS</small></a>
         </div>
       </div>
       <div class="wood-stool-top" aria-hidden="true"></div>
     </div>
-    <a class="tv-explore-card" href="https://90s.myretrotvs.com/" target="_blank" rel="noopener noreferrer" aria-label="Explore 90s Retro TV, opens in a new tab">
-      <span class="tv-explore-icon" aria-hidden="true">📺</span>
-      <span class="tv-explore-copy"><strong>Explore 90s Retro TV</strong><small>Classic television channels, memories and broadcasts · Opens separately</small></span>
-      <span class="tv-explore-arrow" aria-hidden="true">↗</span>
-    </a>
   </section>
 
   <!-- Plane 3: Symmetrical Glowing Yellow-Lit Radio Playbar -->
