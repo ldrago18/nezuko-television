@@ -99,20 +99,7 @@
               <!-- Dedicated नेझुको TELEVISION CRT Standby / Welcome Splash -->
               <div id="tvStandbySplash" class="tv-standby-splash">
                 <img class="tv-splash-img" src="assets/tv-splash.webp" alt="Nezuko television welcome artwork">
-                <div class="tv-splash-plaque">
-                  <div class="tv-splash-arch">
-                    <span class="tv-splash-deva">नेझुको</span>
-                  </div>
-                  <div class="tv-splash-main">
-                    <span class="tv-splash-en">TELEVISION</span>
-                    <span class="tv-splash-cats"><i>★</i> CARTOONS · ANIME · SITCOMS · MUSIC <i>★</i></span>
-                    <span class="tv-splash-tag">— Your Little Window to Another World —</span>
-                  </div>
-                </div>
-                <div id="tvStandbyCta" class="tv-standby-cta">
-                  <button id="tvSplashWatchBtn" class="tv-splash-btn is-primary" type="button">Watch TV</button>
-                  <button id="tvSplashGuideBtn" class="tv-splash-btn" type="button">TV Guide</button>
-                </div>
+                <div id="tvStandbyCta" class="tv-standby-cta" hidden></div>
                 <div id="tvStandbyOffBadge" class="tv-standby-off-badge" hidden>STANDBY · PRESS POWER</div>
               </div>
 
@@ -189,9 +176,10 @@
         </div>
       </div>
       <div class="wood-stool-top" aria-hidden="true"></div>
-    <button id="tvLampSwitch" class="tv-lamp-switch" type="button" aria-pressed="false" aria-label="Turn the room lights off for cinema mode" title="Switch off the room lamp">
-      <span class="tv-lamp-glyph" aria-hidden="true">✦</span><span class="tv-lamp-caption">ROOM LIGHT</span>
-    </button>
+    <div class="tv-room-tools" aria-label="Room ambience">
+      <button id="tvLampSwitch" class="tv-lamp-switch" type="button" aria-pressed="false" aria-label="Turn room lights off" title="Dim the room"><span class="tv-lamp-glyph" aria-hidden="true">✦</span><span class="tv-lamp-caption">LIGHTS</span></button>
+      <button id="tvCandlesSwitch" class="tv-candles-switch" type="button" aria-pressed="false" aria-label="Light the candles" title="Light candles"><span aria-hidden="true">🕯</span><small>CANDLES</small></button>
+    </div>
   </section>
 
   <!-- Plane 3: Symmetrical Glowing Yellow-Lit Radio Playbar -->
