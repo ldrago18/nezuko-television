@@ -2037,3 +2037,136 @@ body.tv-power-off .td-btn.is-pwr {
 /* Compact external 90s TV shortcut in the TV deck controls */
 .td-btn.td-retro { padding: 0 8px; gap: 4px; color: #FFE5A5; border-color: rgba(242,198,118,.58); }
 .td-btn.td-retro span:first-child { font-size: 13px; }
+
+
+/* TV section refresh — dedicated external discovery card below the cabinet */
+.tv-stage {
+  padding-bottom: calc(var(--dock-h) + 88px + var(--safe-b));
+}
+.tv-screen {
+  max-height: min(47dvh, calc(100dvh - var(--dock-h) - 228px));
+}
+.tv-standby-splash {
+  background: #17100c;
+}
+.tv-standby-splash::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(10, 8, 8, .12) 0%, rgba(10, 8, 8, .02) 36%, rgba(12, 8, 5, .66) 100%),
+    radial-gradient(ellipse at 50% 42%, transparent 30%, rgba(0,0,0,.34) 100%);
+}
+.tv-splash-img {
+  filter: saturate(.88) contrast(1.06) brightness(.84);
+  transform: scale(1.015);
+}
+.tv-splash-plaque { z-index: 2; }
+.tv-splash-arch {
+  top: 48%;
+  left: 18%;
+  width: 64%;
+  height: 16%;
+  padding: 5px 12px;
+  border: 1px solid rgba(239, 204, 145, .48);
+  border-radius: 5px;
+  background: linear-gradient(180deg, rgba(24,17,12,.78), rgba(12,9,7,.64));
+  box-shadow: 0 8px 24px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,239,205,.14);
+}
+.tv-splash-deva {
+  color: #FFF0CF;
+  text-shadow: 0 2px 12px rgba(0,0,0,.9), 0 0 18px rgba(241,190,105,.3);
+  letter-spacing: .08em;
+}
+.tv-splash-main {
+  top: 68%;
+  left: 8%;
+  width: 84%;
+  height: 27%;
+  gap: 4px;
+}
+.tv-splash-en {
+  font-family: var(--font-tv-display);
+  font-weight: 700;
+  letter-spacing: .22em;
+  background: linear-gradient(180deg, #FFF5D8 0%, #EBC47D 52%, #B77B36 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 3px 7px rgba(0,0,0,.95));
+}
+.tv-splash-cats { color: #F7E4BE; letter-spacing: .12em; }
+.tv-splash-tag { color: rgba(255,245,225,.9); }
+.tv-explore-card {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(620px, calc(100% - 12px));
+  min-height: 58px;
+  margin: 12px auto 0;
+  padding: 10px 15px;
+  border: 1px solid rgba(235, 194, 125, .48);
+  border-radius: 13px;
+  color: #FFF1D4;
+  text-decoration: none;
+  background:
+    linear-gradient(110deg, rgba(91,57,27,.96), rgba(35,23,15,.97) 58%, rgba(21,16,13,.98));
+  box-shadow: 0 9px 24px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,236,196,.14);
+  transition: transform .22s var(--spring), border-color .22s, box-shadow .22s;
+}
+.tv-explore-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255,222,159,.86);
+  box-shadow: 0 13px 28px rgba(0,0,0,.48), 0 0 22px rgba(231,178,91,.12);
+}
+.tv-explore-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 10px;
+  background: rgba(255,221,160,.12);
+  border: 1px solid rgba(255,221,160,.25);
+  font-size: 19px;
+}
+.tv-explore-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 3px; }
+.tv-explore-copy strong {
+  font: 700 13px/1.15 var(--font-tv-display);
+  letter-spacing: .035em;
+  color: #FFE6B5;
+}
+.tv-explore-copy small {
+  font: 400 10.5px/1.25 var(--font-ui);
+  color: rgba(255,239,211,.72);
+}
+.tv-explore-arrow { flex: none; color: #F3C779; font-size: 20px; }
+.tv-guide-watch {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 6px;
+  padding: 5px 9px;
+  border: 1px solid rgba(242,198,118,.34);
+  border-radius: 999px;
+  background: rgba(226,186,118,.09);
+  color: #F7D89D;
+  text-decoration: none;
+}
+.tv-guide-watch:hover { background: rgba(226,186,118,.18); }
+@media (max-width: 719px) {
+  .tv-stage { padding: calc(58px + var(--safe-t)) 8px calc(var(--dock-h) + 80px + var(--safe-b)); }
+  .tv-screen { max-height: min(39dvh, calc(100dvh - var(--dock-h) - 246px)); }
+  .tv-explore-card { min-height: 54px; margin-top: 9px; padding: 8px 11px; gap: 9px; }
+  .tv-explore-copy strong { font-size: 12px; }
+  .tv-explore-copy small { font-size: 9px; }
+  .tv-splash-arch { top: 48%; }
+  .tv-splash-deva { font-size: clamp(16px, 5.2vw, 24px); }
+  .tv-splash-main { top: 68%; }
+}
+@media (max-height: 720px) {
+  .tv-stage { padding-top: calc(52px + var(--safe-t)); }
+  .tv-screen { max-height: min(36dvh, calc(100dvh - var(--dock-h) - 230px)); }
+}
